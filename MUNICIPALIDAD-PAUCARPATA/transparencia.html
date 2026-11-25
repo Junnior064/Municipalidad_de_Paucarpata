@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de transparencia de la Municipalidad Distrital de Paucarpata — información pública, documentos y rendición de cuentas.">
+  <meta name="keywords" content="transparencia, documentos públicos, Paucarpata, rendición de cuentas">
+  <meta name="author" content="Municipalidad Distrital de Paucarpata">
+  <title>Transparencia | Municipalidad Distrital de Paucarpata</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<!-- ENCABEZADO Y NAVEGACIÓN GLOBAL -->
+<header class="site-header">
+  <div class="brand">
+    <img src="images/LOGO.jpg" alt="Logo de la Municipalidad Distrital de Paucarpata" class="brand-logo">
+    <div>
+      <p class="eyebrow">AREQUIPA · PERÚ</p>
+      <h1>Municipalidad Distrital de Paucarpata</h1>
+      <p class="brand-subtitle">Trabajando por nuestro Distrito</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Municipalidad</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="tramites.html">Trámites</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="blog.html">Blog</a>
+      <a href="turismo.html">Turismo</a>
+      <a href="seguridad.html">Seguridad</a>
+      <a href="transparencia.html" class="active">Transparencia</a>
+      <a href="obras.html">Obras</a>
+      <a href="presupuesto.html">Presupuesto</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="reclamos.html">Reclamos</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-main">
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <p class="eyebrow light">PORTAL DE TRANSPARENCIA</p>
+    <h2>Transparencia municipal</h2>
+    <p>Acceso a la información pública de la Municipalidad Distrital de Paucarpata según Ley N° 27806.</p>
+  </section>
+
+  <!-- AVISO -->
+  <div class="notice">
+    <strong>Nota académica:</strong> Los documentos mostrados son referenciales. Para acceder a la información oficial visita
+    <a href="https://www.gob.pe/munipaucarpata" target="_blank" rel="noopener">gob.pe/munipaucarpata</a>.
+  </div>
+
+  <!-- BUSCADOR DE DOCUMENTOS (JS) -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">BÚSQUEDA</p>
+      <h2>Buscar documentos</h2>
+    </div>
+    <div class="search-bar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+      <input type="text" id="buscadorDoc" placeholder="Buscar por nombre de documento..." style="flex:1;min-width:220px;padding:12px 14px;border:1px solid #bdccc2;border-radius:7px;font:inherit">
+      <button class="button" id="btnBuscar">Buscar</button>
+      <button class="button button-outline" id="btnLimpiar" style="background:var(--green);color:white">Limpiar</button>
+    </div>
+    <p id="resultadoBusqueda" class="muted" style="font-weight:700;margin-bottom:12px"></p>
+
+    <div class="table-wrap">
+      <table id="tablaDocumentos">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Documento</th>
+            <th>Categoría</th>
+            <th>Año</th>
+            <th>Formato</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTablaDoc">
+          <tr data-nombre="plan de desarrollo concertado paucarpata">
+            <td>1</td><td>Plan de Desarrollo Concertado</td><td>Planificación</td><td>2026</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="presupuesto institucional de apertura municipalidad">
+            <td>2</td><td>Presupuesto Institucional de Apertura (PIA)</td><td>Presupuesto</td><td>2026</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="memoria anual de gestión municipal">
+            <td>3</td><td>Memoria Anual de Gestión</td><td>Gestión</td><td>2025</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="reglamento de organización y funciones municipalidad">
+            <td>4</td><td>Reglamento de Organización y Funciones (ROF)</td><td>Normativa</td><td>2024</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="texto único de procedimientos administrativos tupa">
+            <td>5</td><td>TUPA — Procedimientos Administrativos</td><td>Trámites</td><td>2024</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="plan de seguridad ciudadana serenazgo paucarpata">
+            <td>6</td><td>Plan de Seguridad Ciudadana</td><td>Seguridad</td><td>2026</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="informe de obras ejecutadas infraestructura">
+            <td>7</td><td>Informe de Obras Ejecutadas</td><td>Infraestructura</td><td>2026</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+          <tr data-nombre="ejecución presupuestal trimestral gasto">
+            <td>8</td><td>Ejecución Presupuestal Trimestral</td><td>Presupuesto</td><td>2026</td><td>PDF</td>
+            <td><a class="button" href="documents/guia-informativa-demo.pdf" download>Descargar</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ESTADÍSTICAS DE TRANSPARENCIA (JS con arreglos) -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">ESTADÍSTICAS</p>
+      <h2>Indicadores de gestión</h2>
+    </div>
+    <div class="value-grid" id="indicadoresGrid">
+      <!-- Generado por JS en main.js -->
+    </div>
+  </section>
+
+  <!-- SPLIT: MARCO LEGAL + IMAGEN -->
+  <section class="section split-layout">
+    <div>
+      <p class="eyebrow">MARCO NORMATIVO</p>
+      <h2>Base legal de transparencia</h2>
+      <ul class="check-list">
+        <li><strong>Ley N° 27806</strong> — Ley de Transparencia y Acceso a la Información Pública.</li>
+        <li><strong>D.S. N° 043-2003-PCM</strong> — Texto Único Ordenado.</li>
+        <li><strong>Ley N° 27444</strong> — Ley del Procedimiento Administrativo General.</li>
+        <li><strong>Ley N° 27658</strong> — Ley Marco de Modernización de la Gestión del Estado.</li>
+      </ul>
+      <a class="button" href="https://www.gob.pe/munipaucarpata" target="_blank" rel="noopener" style="margin-top:16px;display:inline-block">Portal oficial gob.pe</a>
+    </div>
+    <img src="images/as.png" alt="Transparencia y gestión pública Paucarpata" class="content-image">
+  </section>
+
+  <!-- IFRAME DE CONTENIDO COMPLEMENTARIO -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">INFORMACIÓN ADICIONAL</p>
+      <h2>Marco informativo complementario</h2>
+    </div>
+    <iframe
+      src="contenido-iframe.html"
+      class="local-frame"
+      title="Información complementaria de transparencia"
+      scrolling="auto">
+    </iframe>
+  </section>
+
+</main>
+
+<!-- PIE DE PÁGINA GLOBAL -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <section>
+      <h2>Municipalidad Distrital de Paucarpata</h2>
+      <p>Sitio demostrativo desarrollado con fines académicos.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener"><img class="social-img" src="images/facebook.png" alt="Facebook"> Facebook</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener"><img class="social-img" src="images/Youtube_logo.png" alt="YouTube"> YouTube</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener"><img class="social-img" src="images/ig.png" alt="Instagram"> Instagram</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener"><img class="social-img" src="images/x.png" alt="Twitter / X"> Twitter / X</a>
+      </div>
+    </section>
+    <section>
+      <h3>Accesos rápidos</h3>
+      <p><a href="servicios.html">Servicios</a> · <a href="tramites.html">Trámites</a> · <a href="contacto.html">Contacto</a></p>
+      <p><a href="transparencia.html">Transparencia</a> · <a href="obras.html">Obras</a> · <a href="presupuesto.html">Presupuesto</a></p>
+    </section>
+    <section>
+      <h3>Información</h3>
+      <p>Los datos simulados deben validarse antes de cualquier publicación real.</p>
+    </section>
+  </div>
+  <div class="footer-bottom">© 2026 · Proyecto académico · Taller de Programación Web</div>
+</footer>
+
+<script src="scripts/nav.js"></script>
+<script src="scripts/transparencia.js"></script>
+</body>
+</html>

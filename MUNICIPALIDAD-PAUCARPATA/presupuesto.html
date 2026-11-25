@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presupuesto participativo 2027 — Municipalidad Distrital de Paucarpata. Inscripción y propuestas ciudadanas.">
+  <meta name="keywords" content="presupuesto participativo, Paucarpata, vecinos, proyectos, 2027">
+  <meta name="author" content="Municipalidad Distrital de Paucarpata">
+  <title>Presupuesto Participativo | Municipalidad Distrital de Paucarpata</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<!-- ENCABEZADO Y NAVEGACIÓN GLOBAL -->
+<header class="site-header">
+  <div class="brand">
+    <img src="images/LOGO.jpg" alt="Logo de la Municipalidad Distrital de Paucarpata" class="brand-logo">
+    <div>
+      <p class="eyebrow">AREQUIPA · PERÚ</p>
+      <h1>Municipalidad Distrital de Paucarpata</h1>
+      <p class="brand-subtitle">Trabajando por nuestro Distrito</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Municipalidad</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="tramites.html">Trámites</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="blog.html">Blog</a>
+      <a href="turismo.html">Turismo</a>
+      <a href="seguridad.html">Seguridad</a>
+      <a href="transparencia.html">Transparencia</a>
+      <a href="obras.html">Obras</a>
+      <a href="presupuesto.html" class="active">Presupuesto</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="reclamos.html">Reclamos</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-main">
+
+  <!-- BANNER -->
+  <section class="page-banner" style="background-image:linear-gradient(115deg,rgba(16,83,54,.92),rgba(23,107,69,.75)),url('images/Presupuesto participativo 2027.jpg');background-size:cover;background-position:center">
+    <p class="eyebrow light">PARTICIPACIÓN CIUDADANA</p>
+    <h2>Presupuesto Participativo 2027</h2>
+    <p>Inscríbete y propón proyectos para el beneficio de tu sector en el distrito de Paucarpata.</p>
+    <div class="hero-buttons" style="margin-top:20px">
+      <button class="button" id="btnAbrirModal">Inscribirme ahora</button>
+      <a class="button button-outline" href="#seccion-proyectos">Ver proyectos propuestos</a>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN GENERAL -->
+  <section class="section split-layout">
+    <div>
+      <p class="eyebrow">¿QUÉ ES?</p>
+      <h2>Presupuesto Participativo</h2>
+      <p>El Presupuesto Participativo es un mecanismo de gestión pública que permite a los ciudadanos del distrito proponer, priorizar y decidir sobre el uso de los recursos municipales para el año siguiente.</p>
+      <p>En Paucarpata, todos los vecinos mayores de 18 años con domicilio en el distrito pueden participar en este proceso democrático.</p>
+      <ul class="check-list">
+        <li>Inscríbete antes del <strong>31 de enero de 2027</strong>.</li>
+        <li>Presenta tu propuesta de proyecto con sustento técnico.</li>
+        <li>Participa en los talleres de priorización.</li>
+        <li>Fiscaliza la ejecución de los proyectos aprobados.</li>
+      </ul>
+      <button class="button" id="btnAbrirModal2" style="margin-top:16px">Inscribirme al proceso</button>
+    </div>
+    <img src="images/Presupuesto participativo 2027.jpg" alt="Presupuesto participativo 2027 Paucarpata" class="content-image">
+  </section>
+
+  <!-- CALCULADORA DE PRIORIDAD (JS) -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">HERRAMIENTA DE EVALUACIÓN</p>
+      <h2>Calculadora de prioridad de proyecto</h2>
+      <p>Estima la prioridad de tu propuesta según criterios del proceso participativo.</p>
+    </div>
+    <div class="form-card" style="max-width:680px;margin:0 auto">
+      <label for="calcBeneficiarios">Número de beneficiarios directos</label>
+      <input type="number" id="calcBeneficiarios" min="0" placeholder="Ej: 500">
+
+      <label for="calcCosto">Costo estimado del proyecto (S/)</label>
+      <input type="number" id="calcCosto" min="0" placeholder="Ej: 200000">
+
+      <label for="calcTipo">Tipo de proyecto</label>
+      <select id="calcTipo">
+        <option value="">Selecciona un tipo</option>
+        <option value="educacion">Educación</option>
+        <option value="salud">Salud</option>
+        <option value="infraestructura">Infraestructura vial</option>
+        <option value="deporte">Deporte y recreación</option>
+        <option value="ambiente">Medio ambiente</option>
+        <option value="seguridad">Seguridad ciudadana</option>
+      </select>
+
+      <button class="button" id="btnCalcular" style="margin-top:18px">Calcular prioridad</button>
+
+      <div id="resultadoCalculo" style="display:none;margin-top:20px;padding:18px;background:var(--green-soft);border-radius:10px;border-left:5px solid var(--green)">
+        <h3 id="nivelPrioridad" style="color:var(--green);margin-bottom:10px"></h3>
+        <p id="detallePrioridad"></p>
+        <p id="puntajePrioridad" style="font-weight:700;color:var(--green)"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS PROPUESTOS -->
+  <section class="section" id="seccion-proyectos">
+    <div class="section-heading">
+      <p class="eyebrow">PROPUESTAS CIUDADANAS</p>
+      <h2>Proyectos propuestos para 2027</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Proyecto propuesto</th>
+            <th>Sector</th>
+            <th>Tipo</th>
+            <th>Votos ciudadanos</th>
+            <th>Monto estimado (S/)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Construcción de losa deportiva en Urb. Las Flores</td><td>Urb. Las Flores</td><td>Deporte</td><td>1,240</td><td>420,000</td></tr>
+          <tr><td>2</td><td>Mejoramiento del sistema de alumbrado público</td><td>Sector norte</td><td>Infraestructura</td><td>980</td><td>350,000</td></tr>
+          <tr><td>3</td><td>Implementación de parque ecológico</td><td>PJ Los Ángeles</td><td>Medio ambiente</td><td>870</td><td>280,000</td></tr>
+          <tr><td>4</td><td>Ampliación de posta médica municipal</td><td>Pueblo Tradicional</td><td>Salud</td><td>1,560</td><td>750,000</td></tr>
+          <tr><td>5</td><td>Construcción de módulos educativos</td><td>Urb. 15 de Agosto</td><td>Educación</td><td>720</td><td>600,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">CALENDARIO DEL PROCESO</p>
+      <h2>Cronograma 2027</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>Actividad</th><th>Fecha</th><th>Lugar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Convocatoria y difusión</td><td>Enero 2027</td><td>Portal web y medios locales</td></tr>
+          <tr><td>2</td><td>Inscripción de agentes participantes</td><td>Ene – Feb 2027</td><td>Palacio Municipal</td></tr>
+          <tr><td>3</td><td>Taller de capacitación</td><td>Febrero 2027</td><td>Coliseo Municipal</td></tr>
+          <tr><td>4</td><td>Presentación de propuestas</td><td>Marzo 2027</td><td>Palacio Municipal</td></tr>
+          <tr><td>5</td><td>Priorización y votación</td><td>Abril 2027</td><td>Coliseo Municipal</td></tr>
+          <tr><td>6</td><td>Formalización de acuerdos</td><td>Mayo 2027</td><td>Palacio Municipal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODAL DE INSCRIPCIÓN -->
+  <div class="modal-overlay" id="modalInscripcion" role="dialog" aria-modal="true" aria-label="Inscripción al presupuesto participativo">
+    <div class="modal-box">
+      <button class="modal-close" id="modalInscripcionClose" aria-label="Cerrar">✕</button>
+      <h2 style="color:var(--green);margin-bottom:6px">Inscripción al proceso</h2>
+      <p class="muted" style="margin-bottom:20px">Presupuesto Participativo 2027 — Municipalidad de Paucarpata</p>
+
+      <form id="formInscripcion" action="#" method="get" novalidate>
+        <label for="ins-nombre">Nombres y apellidos *</label>
+        <input id="ins-nombre" name="nombre" type="text" required placeholder="Ej: Juan Pérez Quispe">
+
+        <label for="ins-dni">DNI *</label>
+        <input id="ins-dni" name="dni" type="text" required placeholder="Ej: 12345678" maxlength="8">
+
+        <label for="ins-sector">Sector o urbanización *</label>
+        <input id="ins-sector" name="sector" type="text" required placeholder="Ej: PJ Miguel Grau">
+
+        <label for="ins-correo">Correo electrónico *</label>
+        <input id="ins-correo" name="correo" type="email" required placeholder="correo@ejemplo.com">
+
+        <label for="ins-telefono">Teléfono</label>
+        <input id="ins-telefono" name="telefono" type="tel" placeholder="Ej: 954 123 456">
+
+        <label for="ins-propuesta">Propuesta de proyecto (opcional)</label>
+        <textarea id="ins-propuesta" name="propuesta" rows="3" placeholder="Describe brevemente tu propuesta..."></textarea>
+
+        <label class="consent" style="margin-top:14px;display:flex;gap:9px">
+          <input type="checkbox" id="ins-acepto" required style="margin-top:5px">
+          <span>Declaro que soy vecino del distrito de Paucarpata y acepto participar en el proceso.</span>
+        </label>
+
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <button class="button" type="submit" id="btnEnviarInscripcion">Enviar inscripción (demo)</button>
+          <button class="button button-outline" type="button" id="btnCancelarInscripcion" style="background:var(--muted);color:white">Cancelar</button>
+        </div>
+        <p class="small-note">Formulario demostrativo — no transmite datos reales.</p>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- PIE DE PÁGINA GLOBAL -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <section>
+      <h2>Municipalidad Distrital de Paucarpata</h2>
+      <p>Sitio demostrativo desarrollado con fines académicos.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener"><img class="social-img" src="images/facebook.png" alt="Facebook"> Facebook</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener"><img class="social-img" src="images/Youtube_logo.png" alt="YouTube"> YouTube</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener"><img class="social-img" src="images/ig.png" alt="Instagram"> Instagram</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener"><img class="social-img" src="images/x.png" alt="Twitter / X"> Twitter / X</a>
+      </div>
+    </section>
+    <section>
+      <h3>Accesos rápidos</h3>
+      <p><a href="presupuesto.html">Presupuesto participativo</a></p>
+      <p><a href="obras.html">Obras</a> · <a href="transparencia.html">Transparencia</a></p>
+    </section>
+    <section>
+      <h3>Información</h3>
+      <p>Los datos simulados deben validarse antes de cualquier publicación real.</p>
+    </section>
+  </div>
+  <div class="footer-bottom">© 2026 · Proyecto académico · Taller de Programación Web</div>
+</footer>
+
+<script src="scripts/nav.js"></script>
+<script src="scripts/presupuesto.js"></script>
+</body>
+</html>

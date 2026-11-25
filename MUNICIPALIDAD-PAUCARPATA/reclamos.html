@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sitio demostrativo de la Municipalidad Distrital de Paucarpata.">
+<title>Reclamos | Municipalidad Distrital de Paucarpata</title>
+<link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<!-- ENCABEZADO Y NAVEGACIÓN GLOBAL -->
+<header class="site-header">
+  <div class="brand">
+    <img src="images/LOGO.jpg" alt="Logo de la Municipalidad Distrital de Paucarpata" class="brand-logo">
+    <div><p class="eyebrow">AREQUIPA · PERÚ</p><h1>Municipalidad Distrital de Paucarpata</h1><p class="brand-subtitle">Trabajando por nuestro Distrito</p></div>
+  </div>
+</header>
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Municipalidad</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="tramites.html">Trámites</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="blog.html">Blog</a>
+      <a href="turismo.html">Turismo</a>
+      <a href="seguridad.html">Seguridad</a>
+      <a href="transparencia.html">Transparencia</a>
+      <a href="obras.html">Obras</a>
+      <a href="presupuesto.html">Presupuesto</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="reclamos.html" class="active">Reclamos</a>
+    </div>
+  </div>
+</nav>
+<main class="page-main">
+
+<section class="page-banner"><p class="eyebrow light">ATENCIÓN CIUDADANA</p><h2>Libro de reclamaciones (demostración)</h2><p>Formulario académico para practicar campos y validaciones HTML.</p></section>
+<section class="section split-layout"><div><h2>Antes de completar</h2><p>Este formulario no es un libro de reclamaciones oficial ni registra casos reales. Para presentar un reclamo válido, utiliza los canales oficiales de la entidad.</p><img src="images/participacion ciudadana.png" alt="Atención ciudadana en Paucarpata" class="content-image"><div class="notice">No ingreses información sensible en esta maqueta. El formulario no cuenta con almacenamiento ni transmisión de datos.</div></div>
+<form class="form-card" action="#" method="get"><h3>Datos del reclamante</h3>
+<label for="r-nombre">Nombres y apellidos *</label><input id="r-nombre" name="nombre" type="text" required>
+<label for="r-documento">Tipo de documento *</label><select id="r-documento" name="tipo-documento" required><option value="">Selecciona</option><option>DNI</option><option>CE</option><option>Otro</option></select>
+<label for="r-numero">Número de documento (demo)</label><input id="r-numero" name="numero-documento" type="text">
+<label for="r-correo">Correo *</label><input id="r-correo" name="correo" type="email" required>
+<label for="r-tipo">Tipo de registro *</label><select id="r-tipo" name="tipo" required><option value="">Selecciona</option><option>Reclamo</option><option>Queja</option><option>Sugerencia</option></select>
+<label for="r-detalle">Detalle del caso *</label><textarea id="r-detalle" name="detalle" rows="6" required></textarea>
+<label for="r-pedido">Pedido o solución solicitada *</label><textarea id="r-pedido" name="pedido" rows="4" required></textarea>
+<label class="consent"><input type="checkbox" required> Entiendo que este formulario es solo una demostración académica.</label>
+<button class="button" type="submit">Registrar (demo)</button></form></section>
+
+</main>
+<!-- PIE DE PÁGINA GLOBAL -->
+<footer class="site-footer">
+ <div class="footer-grid">
+   <section><h2>Municipalidad Distrital de Paucarpata</h2><p>Sitio demostrativo desarrollado con fines académicos.</p>
+   <div class="social-links">
+     <a href="https://www.facebook.com" target="_blank" rel="noopener"><img class="social-img" src="images/facebook.png" alt="Facebook"> Facebook</a>
+     <a href="https://www.youtube.com" target="_blank" rel="noopener"><img class="social-img" src="images/Youtube_logo.png" alt="YouTube"> YouTube</a>
+     <a href="https://www.instagram.com" target="_blank" rel="noopener"><img class="social-img" src="images/ig.png" alt="Instagram"> Instagram</a>
+     <a href="https://twitter.com" target="_blank" rel="noopener"><img class="social-img" src="images/x.png" alt="Twitter / X"> Twitter / X</a>
+   </div></section>
+   <section><h3>Accesos rápidos</h3><p><a href="servicios.html">Servicios</a> · <a href="tramites.html">Trámites</a> · <a href="contacto.html">Contacto</a></p><p><a href="noticias.html">Noticias</a> · <a href="blog.html">Blog</a> · <a href="turismo.html">Turismo</a></p></section>
+   <section><h3>Información</h3><p>Los datos simulados deben validarse antes de cualquier publicación real.</p></section>
+ </div>
+ <div class="footer-bottom">© 2026 · Proyecto académico · Taller de Programación Web</div>
+</footer>
+<script src="scripts/nav.js"></script>
+</body>
+</html>

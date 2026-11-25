@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Obras y proyectos ejecutados por la Municipalidad Distrital de Paucarpata en beneficio del distrito.">
+  <meta name="keywords" content="obras, proyectos, infraestructura, Paucarpata, Arequipa">
+  <meta name="author" content="Municipalidad Distrital de Paucarpata">
+  <title>Obras | Municipalidad Distrital de Paucarpata</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<!-- ENCABEZADO Y NAVEGACIÓN GLOBAL -->
+<header class="site-header">
+  <div class="brand">
+    <img src="images/LOGO.jpg" alt="Logo de la Municipalidad Distrital de Paucarpata" class="brand-logo">
+    <div>
+      <p class="eyebrow">AREQUIPA · PERÚ</p>
+      <h1>Municipalidad Distrital de Paucarpata</h1>
+      <p class="brand-subtitle">Trabajando por nuestro Distrito</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Municipalidad</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="tramites.html">Trámites</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="blog.html">Blog</a>
+      <a href="turismo.html">Turismo</a>
+      <a href="seguridad.html">Seguridad</a>
+      <a href="transparencia.html">Transparencia</a>
+      <a href="obras.html" class="active">Obras</a>
+      <a href="presupuesto.html">Presupuesto</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="reclamos.html">Reclamos</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-main">
+
+  <!-- BANNER -->
+  <section class="page-banner" style="background-image:linear-gradient(115deg,rgba(16,83,54,.92),rgba(23,107,69,.75)),url('images/construcion de areas de deporte.jpg');background-size:cover;background-position:center">
+    <p class="eyebrow light">INFRAESTRUCTURA DISTRITAL</p>
+    <h2>Obras y proyectos</h2>
+    <p>Registro de obras ejecutadas y en ejecución para el beneficio del distrito de Paucarpata.</p>
+  </section>
+
+  <!-- RESUMEN JS con switch -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">CONSULTA RÁPIDA</p>
+      <h2>Estado de obras</h2>
+      <p>Consulta el estado de una obra ingresando su código.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <input type="text" id="inputCodigoObra" placeholder="Código de obra (ej: OBR-001)" style="flex:1;min-width:200px;padding:12px 14px;border:1px solid #bdccc2;border-radius:7px;font:inherit">
+      <button class="button" id="btnConsultarObra">Consultar estado</button>
+    </div>
+    <div id="resultadoObra" class="notice" style="display:none"></div>
+  </section>
+
+  <!-- OBRAS CON CARDS -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">PROYECTOS</p>
+      <h2>Obras en ejecución y ejecutadas</h2>
+    </div>
+    <div class="card-grid">
+      <article class="feature-card">
+        <img src="images/construcion de areas de deporte.jpg" alt="Construcción de áreas deportivas en Paucarpata">
+        <div class="card-body">
+          <p class="eyebrow">OBR-001 · EN EJECUCIÓN</p>
+          <h3>Construcción de áreas deportivas</h3>
+          <p>Implementación de losas multideportivas en el PJ Miguel Grau para promover el deporte y la recreación entre los vecinos.</p>
+          <p class="muted"><strong>Avance:</strong> 75% · <strong>Inversión:</strong> S/ 850,000</p>
+          <button class="button" onclick="abrirModalObra('OBR-001','Construcción de áreas deportivas','En ejecución','75%','S/ 850,000','PJ Miguel Grau')">Ver detalle</button>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="images/Avance de obras en el distrit.jpg" alt="Modernización de avenida Miguel Grau">
+        <div class="card-body">
+          <p class="eyebrow">OBR-002 · EJECUTADA</p>
+          <h3>Modernización Av. Miguel Grau</h3>
+          <p>Renovación completa de la avenida principal del distrito, incluyendo pistas, veredas y señalización vial moderna.</p>
+          <p class="muted"><strong>Avance:</strong> 100% · <strong>Inversión:</strong> S/ 1,200,000</p>
+          <button class="button" onclick="abrirModalObra('OBR-002','Modernización Av. Miguel Grau','Ejecutada','100%','S/ 1,200,000','Av. Miguel Grau')">Ver detalle</button>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="images/images.jpg" alt="Mejoramiento de parques del distrito">
+        <div class="card-body">
+          <p class="eyebrow">OBR-003 · EN EJECUCIÓN</p>
+          <h3>Mejoramiento de parques distritales</h3>
+          <p>Rehabilitación y equipamiento de los principales parques del distrito con áreas verdes, juegos y mobiliario urbano.</p>
+          <p class="muted"><strong>Avance:</strong> 40% · <strong>Inversión:</strong> S/ 620,000</p>
+          <button class="button" onclick="abrirModalObra('OBR-003','Mejoramiento de parques','En ejecución','40%','S/ 620,000','Diversos sectores')">Ver detalle</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TABLA COMPLETA DE OBRAS -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">REGISTRO GENERAL</p>
+      <h2>Tabla de obras registradas</h2>
+    </div>
+
+    <!-- SELECTOR DE FILTRO JS -->
+    <div style="margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <label for="filtroEstadoObra" style="font-weight:700">Filtrar por estado:</label>
+      <select id="filtroEstadoObra" style="padding:10px 13px;border:1px solid #bdccc2;border-radius:7px;font:inherit">
+        <option value="todas">Todas</option>
+        <option value="En ejecución">En ejecución</option>
+        <option value="Ejecutada">Ejecutada</option>
+        <option value="Programada">Programada</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre de la obra</th>
+            <th>Sector</th>
+            <th>Inversión (S/)</th>
+            <th>Estado</th>
+            <th>Avance</th>
+          </tr>
+        </thead>
+        <tbody id="tablaObras">
+          <tr data-estado="En ejecución"><td>OBR-001</td><td>Construcción de áreas deportivas</td><td>PJ Miguel Grau</td><td>850,000</td><td><span class="badge badge-warning">En ejecución</span></td><td>75%</td></tr>
+          <tr data-estado="Ejecutada"><td>OBR-002</td><td>Modernización Av. Miguel Grau</td><td>Zona central</td><td>1,200,000</td><td><span class="badge badge-success">Ejecutada</span></td><td>100%</td></tr>
+          <tr data-estado="En ejecución"><td>OBR-003</td><td>Mejoramiento de parques distritales</td><td>Diversos sectores</td><td>620,000</td><td><span class="badge badge-warning">En ejecución</span></td><td>40%</td></tr>
+          <tr data-estado="Ejecutada"><td>OBR-004</td><td>Renovación Av. Jhon F. Kennedy</td><td>Urb. 15 de Agosto</td><td>980,000</td><td><span class="badge badge-success">Ejecutada</span></td><td>100%</td></tr>
+          <tr data-estado="Programada"><td>OBR-005</td><td>Ampliación de red de agua potable</td><td>Sector norte</td><td>1,500,000</td><td><span class="badge badge-info">Programada</span></td><td>0%</td></tr>
+          <tr data-estado="Programada"><td>OBR-006</td><td>Construcción de polideportivo municipal</td><td>Pueblo Tradicional</td><td>2,100,000</td><td><span class="badge badge-info">Programada</span></td><td>0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="totalObras" class="muted" style="margin-top:10px;font-weight:700"></p>
+  </section>
+
+  <!-- VIDEO DE OBRAS -->
+  <section class="section split-layout" style="align-items:center">
+    <div>
+      <p class="eyebrow">REGISTRO AUDIOVISUAL</p>
+      <h2>Gestión municipal al día</h2>
+      <p>Conoce el avance de las principales obras del distrito a través de este registro en video.</p>
+      <a href="transparencia.html" class="button" style="margin-top:14px;display:inline-block">Ver documentos de obras</a>
+    </div>
+    <video class="local-video" controls poster="images/construcion de areas de deporte.jpg">
+      <source src="videos/Gestion obras.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video.
+    </video>
+  </section>
+
+  <!-- MODAL DE DETALLE DE OBRA -->
+  <div class="modal-overlay" id="modalObra" role="dialog" aria-modal="true" aria-label="Detalle de obra">
+    <div class="modal-box">
+      <button class="modal-close" id="modalObraClose" aria-label="Cerrar">✕</button>
+      <h2 id="modalObraTitulo" style="color:var(--green);margin-bottom:18px"></h2>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <tbody>
+            <tr><th>Código</th><td id="modalObraCodigo"></td></tr>
+            <tr><th>Estado</th><td id="modalObraEstado"></td></tr>
+            <tr><th>Avance</th><td id="modalObraAvance"></td></tr>
+            <tr><th>Inversión</th><td id="modalObraInversion"></td></tr>
+            <tr><th>Ubicación</th><td id="modalObraUbicacion"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="button" id="modalObraCerrarBtn" style="margin-top:18px">Cerrar</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- PIE DE PÁGINA GLOBAL -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <section>
+      <h2>Municipalidad Distrital de Paucarpata</h2>
+      <p>Sitio demostrativo desarrollado con fines académicos.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener"><img class="social-img" src="images/facebook.png" alt="Facebook"> Facebook</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener"><img class="social-img" src="images/Youtube_logo.png" alt="YouTube"> YouTube</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener"><img class="social-img" src="images/ig.png" alt="Instagram"> Instagram</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener"><img class="social-img" src="images/x.png" alt="Twitter / X"> Twitter / X</a>
+      </div>
+    </section>
+    <section>
+      <h3>Accesos rápidos</h3>
+      <p><a href="servicios.html">Servicios</a> · <a href="tramites.html">Trámites</a> · <a href="contacto.html">Contacto</a></p>
+      <p><a href="obras.html">Obras</a> · <a href="transparencia.html">Transparencia</a> · <a href="presupuesto.html">Presupuesto</a></p>
+    </section>
+    <section>
+      <h3>Información</h3>
+      <p>Los datos simulados deben validarse antes de cualquier publicación real.</p>
+    </section>
+  </div>
+  <div class="footer-bottom">© 2026 · Proyecto académico · Taller de Programación Web</div>
+</footer>
+
+<script src="scripts/nav.js"></script>
+<script src="scripts/obras.js"></script>
+</body>
+</html>

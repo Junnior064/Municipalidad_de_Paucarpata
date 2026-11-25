@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seguridad Ciudadana — Municipalidad Distrital de Paucarpata. Serenazgo, emergencias y registro de incidentes.">
+  <meta name="keywords" content="seguridad ciudadana, serenazgo, Paucarpata, emergencias, denuncias">
+  <meta name="author" content="Municipalidad Distrital de Paucarpata">
+  <title>Seguridad Ciudadana | Municipalidad Distrital de Paucarpata</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+<!-- ENCABEZADO -->
+<header class="site-header">
+  <div class="brand">
+    <img src="images/LOGO.jpg" alt="Logo Municipalidad Distrital de Paucarpata" class="brand-logo">
+    <div>
+      <p class="eyebrow">AREQUIPA · PERÚ</p>
+      <h1>Municipalidad Distrital de Paucarpata</h1>
+      <p class="brand-subtitle">Trabajando por nuestro Distrito</p>
+    </div>
+  </div>
+</header>
+
+<!-- NAVEGACIÓN -->
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Municipalidad</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="tramites.html">Trámites</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="blog.html">Blog</a>
+      <a href="turismo.html">Turismo</a>
+      <a href="seguridad.html" class="active">Seguridad</a>
+      <a href="transparencia.html">Transparencia</a>
+      <a href="obras.html">Obras</a>
+      <a href="presupuesto.html">Presupuesto</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="reclamos.html">Reclamos</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-main">
+
+  <!-- BANNER -->
+  <section class="page-banner" style="background-image:linear-gradient(115deg,rgba(10,30,60,.92),rgba(16,60,120,.75)),url('images/Simulacro municipal.jpg');background-size:cover;background-position:center">
+    <p class="eyebrow light">PROTECCIÓN VECINAL</p>
+    <h2>Seguridad Ciudadana</h2>
+    <p>Serenazgo 24 horas al servicio del distrito de Paucarpata. Llámanos ante cualquier emergencia.</p>
+    <div class="hero-buttons" style="margin-top:20px">
+      <button class="button" id="btnLlamarEmergencia" style="background:#e63946">🚨 Llamar al Serenazgo</button>
+      <button class="button button-outline" id="btnRegistrarIncidente">📋 Registrar Incidente</button>
+    </div>
+  </section>
+
+  <!-- LÍNEAS DE EMERGENCIA -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">CONTACTO DE EMERGENCIA</p>
+      <h2>Líneas directas</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card" style="border-top-color:#e63946;text-align:center">
+        <h3 style="font-size:28px;color:#e63946">054-465646</h3>
+        <p><strong>Central de Serenazgo</strong><br>Urb. 15 de Agosto</p>
+      </div>
+      <div class="value-card" style="border-top-color:#e63946;text-align:center">
+        <h3 style="font-size:28px;color:#e63946">054-400058</h3>
+        <p><strong>Línea alterna</strong><br>Atención 24 horas</p>
+      </div>
+      <div class="value-card" style="border-top-color:#176b45;text-align:center">
+        <h3 style="font-size:28px;color:#176b45">105</h3>
+        <p><strong>PNP</strong><br>Policía Nacional del Perú</p>
+      </div>
+      <div class="value-card" style="border-top-color:#176b45;text-align:center">
+        <h3 style="font-size:28px;color:#176b45">116</h3>
+        <p><strong>Bomberos</strong><br>Cuerpo General de Bomberos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRO DE INCIDENTES (JS con arreglos) -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">SISTEMA DE REGISTRO</p>
+      <h2>Registro de incidentes ciudadanos</h2>
+      <p>Registra, busca y administra los incidentes reportados en el distrito.</p>
+    </div>
+
+    <!-- BARRA DE HERRAMIENTAS JS -->
+    <div class="js-toolbar" id="jsToolbar">
+      <button class="button" id="btnIngresarIncidente">➕ Ingresar</button>
+      <button class="button" style="background:var(--green)" id="btnBuscarIncidente">🔍 Buscar</button>
+      <button class="button" style="background:#6c757d" id="btnMostrarOriginal">📋 Ver todos</button>
+      <button class="button" style="background:#17a2b8" id="btnOrdenarIncidentes">⬆ Ordenar</button>
+      <button class="button" style="background:#e63946" id="btnEliminarUltimo">🗑 Eliminar último</button>
+    </div>
+
+    <!-- TABLA DINÁMICA (llenada por JS) -->
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Sector</th>
+            <th>Tipo de incidente</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tablaIncidentes">
+          <!-- Generado por seguridad.js -->
+        </tbody>
+      </table>
+    </div>
+    <p id="contadorIncidentes" class="muted" style="margin-top:10px;font-weight:700"></p>
+
+    <!-- RESULTADO DE BÚSQUEDA -->
+    <div id="resultadoBusqueda" style="display:none;margin-top:16px;padding:16px;background:var(--green-soft);border-radius:10px;border-left:5px solid var(--green)">
+      <h3 id="tituloBusqueda" style="color:var(--green);margin-bottom:8px"></h3>
+      <p id="detalleBusqueda"></p>
+    </div>
+  </section>
+
+  <!-- TABLA ESTÁTICA DE ZONAS DE RIESGO -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">MAPA DE RIESGO</p>
+      <h2>Zonas de atención prioritaria</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Zona / Sector</th>
+            <th>Nivel de riesgo</th>
+            <th>Incidentes frecuentes</th>
+            <th>Patrullaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PJ Miguel Grau</td>
+            <td><span class="badge badge-warning">Medio</span></td>
+            <td>Robos, ruidos molestos</td>
+            <td>Lun – Dom: 06:00 – 22:00</td>
+          </tr>
+          <tr>
+            <td>Urb. 15 de Agosto</td>
+            <td><span class="badge badge-success">Bajo</span></td>
+            <td>Infracciones de tránsito</td>
+            <td>Lun – Dom: 08:00 – 20:00</td>
+          </tr>
+          <tr>
+            <td>Pueblo Tradicional</td>
+            <td><span class="badge badge-warning">Medio</span></td>
+            <td>Robos al paso, peleas</td>
+            <td>Lun – Dom: 00:00 – 24:00</td>
+          </tr>
+          <tr>
+            <td>Av. Miguel Grau</td>
+            <td><span class="badge badge-danger">Alto</span></td>
+            <td>Accidentes de tránsito, robos</td>
+            <td>Patrullaje permanente</td>
+          </tr>
+          <tr>
+            <td>Sector Norte</td>
+            <td><span class="badge badge-info">Monitoreo</span></td>
+            <td>Pandillaje, grafiti</td>
+            <td>Lun – Vie: 18:00 – 23:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SPLIT: INFO + AUDIO INSTITUCIONAL -->
+  <section class="section split-layout">
+    <div>
+      <p class="eyebrow">SERENAZGO MUNICIPAL</p>
+      <h2>Comprometidos con tu seguridad</h2>
+      <p>El Serenazgo de Paucarpata opera las 24 horas con unidades motorizadas, cámaras de vigilancia y personal capacitado para responder ante cualquier emergencia en el distrito.</p>
+      <ul class="check-list">
+        <li>Patrullaje motorizado y a pie.</li>
+        <li>Red de cámaras de videovigilancia.</li>
+        <li>Coordinación permanente con la PNP.</li>
+        <li>Atención de emergencias en menos de 10 minutos.</li>
+      </ul>
+    </div>
+    <img src="images/Simulacro municipal.jpg" alt="Simulacro de evacuación municipal Paucarpata" class="content-image">
+  </section>
+
+  <!-- INFORMACIÓN COMPLEMENTARIA IFRAME -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">INFORMACIÓN ADICIONAL</p>
+      <h2>Marco informativo complementario</h2>
+    </div>
+    <iframe src="contenido-iframe.html" class="local-frame" title="Información complementaria de seguridad ciudadana" scrolling="auto"></iframe>
+  </section>
+
+  <!-- MODAL: REGISTRAR INCIDENTE -->
+  <div class="modal-overlay" id="modalIncidente" role="dialog" aria-modal="true" aria-label="Registrar incidente">
+    <div class="modal-box">
+      <button class="modal-close" id="modalIncidenteClose" aria-label="Cerrar">✕</button>
+      <h2 style="color:var(--green);margin-bottom:6px">Registrar incidente</h2>
+      <p class="muted" style="margin-bottom:20px">Los datos se registran localmente como demostración académica.</p>
+      <form id="formIncidente" novalidate>
+        <label for="inc-sector">Sector / Urbanización *</label>
+        <input id="inc-sector" type="text" placeholder="Ej: PJ Miguel Grau" required>
+        <label for="inc-tipo">Tipo de incidente *</label>
+        <select id="inc-tipo" required>
+          <option value="">Selecciona un tipo</option>
+          <option value="robo">Robo / Asalto</option>
+          <option value="accidente">Accidente de tránsito</option>
+          <option value="pelea">Pelea / Disturbio</option>
+          <option value="ruido">Ruido / Molestia</option>
+          <option value="otro">Otro</option>
+        </select>
+        <label for="inc-fecha">Fecha del incidente *</label>
+        <input id="inc-fecha" type="date" required>
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <button class="button" type="submit">Registrar</button>
+          <button class="button" type="button" id="btnCancelarIncidente" style="background:var(--muted)">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <section>
+      <h2>Municipalidad Distrital de Paucarpata</h2>
+      <p>Sitio demostrativo desarrollado con fines académicos.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener"><img class="social-img" src="images/facebook.png" alt="Facebook"> Facebook</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener"><img class="social-img" src="images/Youtube_logo.png" alt="YouTube"> YouTube</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener"><img class="social-img" src="images/ig.png" alt="Instagram"> Instagram</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener"><img class="social-img" src="images/x.png" alt="Twitter / X"> Twitter / X</a>
+      </div>
+    </section>
+    <section>
+      <h3>Accesos rápidos</h3>
+      <p><a href="seguridad.html">Seguridad Ciudadana</a> · <a href="obras.html">Obras</a></p>
+      <p><a href="transparencia.html">Transparencia</a> · <a href="presupuesto.html">Presupuesto</a></p>
+    </section>
+    <section>
+      <h3>Emergencias</h3>
+      <p><strong>Serenazgo:</strong> 054-465646</p>
+      <p><strong>PNP:</strong> 105 · <strong>Bomberos:</strong> 116</p>
+    </section>
+  </div>
+  <div class="footer-bottom">© 2026 · Proyecto académico · Taller de Programación Web</div>
+</footer>
+
+<script src="scripts/nav.js"></script>
+<script src="scripts/seguridad.js"></script>
+</body>
+</html>
