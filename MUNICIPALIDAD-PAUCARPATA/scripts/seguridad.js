@@ -19,6 +19,28 @@ const TIPOS_INCIDENTE = ["Robo / Asalto", "Accidente de tránsito", "Pelea / Dis
 const ESTADOS         = ["Pendiente", "En atención", "Resuelto"];
 const MAX_INCIDENTES  = 20;
 
+
+/* --------------------------------------------------
+   CLASE: INCIDENTE
+-------------------------------------------------- */
+class Incidente {
+  constructor(sector, tipo, fecha, estado) {
+    this.sector = sector;
+    this.tipo = tipo;
+    this.fecha = fecha;
+    this.estado = estado;
+  }
+
+  convertirAArreglo() {
+    return [
+      this.sector,
+      this.tipo,
+      this.fecha,
+      this.estado
+    ];
+  }
+}
+
 /* --------------------------------------------------
    2. ARREGLO UNIDIMENSIONAL — Sectores del distrito
 -------------------------------------------------- */
@@ -185,7 +207,9 @@ function ingresarIncidente() {
 
   if (confirmacion) {
     // Agregar al arreglo bidimensional
-    arregloIncidentes.push([sector.trim(), tipo, fecha, "Pendiente"]);
+    var nuevoIncidente = new Incidente(
+        sector.trim(), tipo, fecha, "Pendiente");
+    arregloIncidentes.push(nuevoIncidente.convertirAArreglo());
     renderizarTabla(arregloIncidentes);
     alert("✔ Incidente registrado correctamente.");
   } else {
@@ -399,7 +423,9 @@ document.addEventListener("DOMContentLoaded", function () {
         default:          tipoTexto = "Otro";
       }
 
-      arregloIncidentes.push([sector, tipoTexto, fecha, "Pendiente"]);
+      var nuevoIncidente = new Incidente(
+      sector, tipoTexto, fecha, "Pendiente");
+      arregloIncidentes.push(nuevoIncidente.convertirAArreglo());
       renderizarTabla(arregloIncidentes);
       cerrarModalIncidente();
       alert("✔ Incidente registrado correctamente.");
